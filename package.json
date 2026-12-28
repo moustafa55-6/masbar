@@ -1,0 +1,2 @@
+{ "name": "masbar", "version": "1.0.0", "description": "Evolutionary red-team testing for LLM apps", "type": "module", "license": "MIT",
+  "bin": { "masbar": "scripts/cli.js" }, "scripts": { "test": "node --test test/*.test.js", "demo": "node scripts/cli.js --demo" } }

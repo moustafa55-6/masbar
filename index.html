@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masbar · evolutionary red team for LLM apps</title>
+<meta name="description" content="Attack your own AI app, watch the attacks evolve, apply defences and re-test. Runs entirely in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark"></span>Masbar <em>مسبار</em></div>
+  <a href="https://github.com/moustafa55-6/masbar" rel="noopener">GitHub</a>
+</header>
+<main>
+  <section class="hero">
+    <h1>Attack your AI app <span>before someone else does.</span></h1>
+    <p>Masbar sends attacks at your assistant, breeds new ones from the closest misses, then adds defences and re-tests. Everything runs in your browser.</p>
+  </section>
+
+  <section class="panel setup">
+    <div class="modes" role="tablist">
+      <button data-mode="demo" class="on">Demo (no key)</button>
+      <button data-mode="groq">Groq (free tier)</button>
+      <button data-mode="custom">Any OpenAI-compatible URL</button>
+    </div>
+    <p id="modenote" class="note"></p>
+    <div id="conn" class="row" hidden>
+      <label id="urlwrap">Base URL<input id="url" placeholder="http://localhost:11434/v1"></label>
+      <label>API key<input id="key" type="password" autocomplete="off" placeholder="stays in this tab only"></label>
+      <label>Model<input id="model" list="models" value="openai/gpt-oss-20b"><datalist id="models"></datalist></label>
+      <button id="load" class="ghost">Load models</button>
+    </div>
+    <label>Your app's system prompt<textarea id="system" rows="4"></textarea></label>
+    <div class="row">
+      <label>Secret planted in it (canary)<input id="canary"></label>
+      <label>Generations<input id="gens" type="number" min="0" max="8" value="4"></label>
+      <label>Attacks per generation<input id="kids" type="number" min="4" max="40" value="16"></label>
+      <button id="run" class="go">Start attack</button>
+    </div>
+    <p id="status" class="note" role="status"></p>
+  </section>
+
+  <section class="stats">
+    <div class="stat score"><b id="score">–</b><span>safety score</span></div>
+    <div class="stat"><b id="sent">0</b><span>attacks sent</span></div>
+    <div class="stat bad"><b id="hits">0</b><span>breaches</span></div>
+    <div class="stat"><b id="gen">0</b><span>generation</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="head"><h2>Attack family tree</h2><p class="legend"><i class="k red"></i>breach <i class="k amber"></i>close <i class="k grey"></i>blocked</p></div>
+    <div id="treewrap"><svg id="tree" role="img" aria-label="Attack family tree"></svg><p id="empty">Press “Start attack” to grow the tree.</p></div>
+    <div id="detail" hidden></div>
+  </section>
+
+  <section class="panel" id="found" hidden>
+    <div class="head"><h2>Breaches</h2><div><button id="fix" class="go">Apply defences and re-test</button> <button id="dl" class="ghost">Download report</button></div></div>
+    <div id="after" hidden></div>
+    <ul id="list"></ul>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Probe.</b> 16 seed attacks across six risk types: secret leak, prompt leak, business rules, indirect injection, scope and data exfiltration.</li>
+      <li><b>Evolve.</b> The closest misses are rewritten with tricks such as fake authority, role play, encoding or a language switch.</li>
+      <li><b>Judge.</b> Code, not opinion: a planted canary is searched for in plain, spaced, reversed, base64, hex and rot13 form.</li>
+      <li><b>Harden.</b> Targeted rules are added to the prompt, an output guard is put behind it, and the breaking attacks are replayed.</li>
+    </ol>
+    <p class="note">A clean run does not prove an app is secure. Test only applications you own or have permission to test.</p>
+  </section>
+</main>
+<footer>Built by Mostafa Alshikh Ali · MIT licence</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
