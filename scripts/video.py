@@ -33,4 +33,4 @@ with sync_playwright() as p:
     card("Try it in your browser", "Free · open source · demo needs no API key    (demo target is simulated)", 4)
     ctx.close()
 webm = next(pathlib.Path(tmp).glob("*.webm"))
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(webm), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-movflags", "+faststart", str(root / "docs/masbar-demo.mp4")], check=True)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(webm), "-ss", "0.45", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-movflags", "+faststart", str(root / "docs/masbar-demo.mp4")], check=True)
